@@ -9,7 +9,7 @@ everything from basic primitives to a full error-correction protocol.
 |------|-----------|--------|--------------|
 | `superposition.sph` | Single-qubit superposition | 1 | H gate, measurement |
 | `entanglement.sph` | Bell pair (entanglement) | 2 | H, FCX, wildcard `*` |
-| `interference.sph` | Quantum interference | 1 | H, Z, H cancellation |
+| `interference.sph` | Quantum interference | 1 | H Z H = X conjugation → |1⟩ |
 | `deutsch.sph` | Deutsch's algorithm | 2 | Phase kickback, oracle |
 | `deutsch_jozsa.sph` | Deutsch-Jozsa (n=2) | 3 | Named instructions, H\|FCX\|H pipeline |
 | `bernstein_vazirani.sph` | Bernstein-Vazirani (s=101) | 4 | Named instructions, oracle |
