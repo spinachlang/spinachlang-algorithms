@@ -1,3 +1,3 @@
 # Interference
 
-0 -> H | Z | H | M
+0 -> H | Z | H | M   # H Z H = X, so |0⟩ ends in |1⟩ (measured with certainty)

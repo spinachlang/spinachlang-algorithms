@@ -7,12 +7,15 @@
 #   3. Bell measurement on msg+alice: msg -> FCX(1) | H, then measure both
 #   4. Bob applies X if alice bit=1, Z if msg bit=1  (classical feedback)
 #
-# Step 4 uses individual-bit conditions valid in Spinach but not QASM 2.0.
-# Use  spinachlang -l json teleportation.sph  for the full corrected circuit.
+# Step 4 uses per-bit classical conditions. QASM export falls back to the
+# hqslib1 header automatically; -l json gives full fidelity.
 
 msg   : q 0
 alice : q 1
 bob   : q 2
+bmsg  : b 0
+balic : b 1
+bbob  : b 2
 
 # Bell pair — alice's entire prep in one pipeline
 alice -> H | FCX(q 2)
@@ -20,5 +23,10 @@ alice -> H | FCX(q 2)
 # Bell measurement — all of msg's operations in one pipeline
 msg -> H | FCX(q 1) | H
 
-# Measure both classical wires (bob's corrections omitted for QASM export)
+# Measure the Bell pair into classical bits
 [msg, alice] -> M
+
+# Classical feedforward: bob applies the corrections
+bob -> X if balic
+bob -> Z if bmsg
+bob -> M(bbob)
